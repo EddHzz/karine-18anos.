@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>18 anos da Karine ✨</title>
+<meta name="theme-color" content="#0a1240">
+<meta name="description" content="Confirme sua presença na minha festa de 18 anos!">
+<!-- Prévia do link no WhatsApp: troque o endereço pelo link final da Vercel -->
+<meta property="og:title" content="18 anos da Karine ✨ Você está convidado(a)!">
+<meta property="og:description" content="Sábado, 03 de abril. Toque para confirmar sua presença.">
+<meta property="og:image" content="https://karine-18anos.vercel.app/foto.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath fill='%23f3c95c' d='M0 -10 C1 -2 2 -1 10 0 C2 1 1 2 0 10 C-1 2 -2 1 -10 0 C-2 -1 -1 -2 0 -10Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festa de 18 anos, noite tropical azul e roxa, brilho dourado e flores rosa.
+   IDEA: um convite de gala na praia à noite: estrelas, ondas e hibiscos.
+   PICTURE: a foto dela numa moldura em arco dourada, com um "18" enorme e flores.
+   COLOUR/TYPE: azul-noite e roxo, dourado de destaque, rosa nas flores; Great Vibes + Playfair + Quicksand.
+   LAYOUT: uma coluna para celular; foto, contagem, detalhes, formulário, rodapé. */
+:root{
+  --noite:#0a1240; --azul:#1f4fd1; --azul-claro:#5fa8ff; --roxo:#4b2a9c; --lilas:#a98bff;
+  --ouro:#f3c95c; --ouro2:#c9952b; --rosa:#ff7eb9; --rosa2:#ff4f9a;
+  --tinta:#f4f1ff; --suave:#c8c3ee; --vidro:rgba(255,255,255,.08); --borda:rgba(243,201,92,.35);
+  --gold:linear-gradient(135deg,#fff3c4 0%,#f3c95c 30%,#c9952b 60%,#ffe9a3 85%,#c9952b 100%);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--tinta);font:16px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background:#151a5e}
+html{overflow-x:clip}
+.ceu{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(120% 60% at 50% 0%,#3a2a9e 0%,transparent 60%),radial-gradient(90% 50% at 100% 60%,#6a2a8c66 0%,transparent 70%),linear-gradient(180deg,#0a1240 0%,#151a5e 45%,#2a1a6e 100%)}
+.ceu i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7;animation:pisca 3s ease-in-out infinite}
+@keyframes pisca{50%{opacity:.15;transform:scale(.6)}}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:0 18px calc(40px + env(safe-area-inset-bottom))}
+svg.def{position:absolute;width:0;height:0}
+
+/* HERO */
+.hero{overflow-x:clip;text-align:center;padding:calc(34px + env(safe-area-inset-top)) 0 10px;position:relative}
+.convite{font-weight:600;letter-spacing:.04em;color:var(--suave);font-size:15px;margin:0}
+.nome{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(54px,16vw,78px);line-height:1.05;margin:4px 0 6px;
+  background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px rgba(243,201,92,.35))}
+.moldura{position:relative;width:min(78vw,330px);margin:22px auto 0;aspect-ratio:3/4.1}
+.anel{position:absolute;inset:-22px;border-radius:50%;border:1.5px dashed rgba(243,201,92,.45);animation:gira 40s linear infinite}
+.anel::before,.anel::after{content:"✦";position:absolute;color:var(--ouro);font-size:20px;top:-12px;left:50%}
+.anel::after{top:auto;bottom:-12px;color:var(--rosa)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.arco{position:absolute;inset:0;padding:7px;border-radius:999px 999px 28px 28px;background:var(--gold);box-shadow:0 0 0 2px #fff3 inset,0 20px 60px rgba(0,0,0,.5),0 0 60px rgba(95,168,255,.35)}
+.arco>div{width:100%;height:100%;border-radius:999px 999px 22px 22px;overflow:hidden;border:3px solid var(--noite);background:#223}
+.foto{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.dezoito{position:absolute;right:-18px;bottom:-30px;font:900 clamp(92px,30vw,132px)/1 "Playfair Display",serif;
+  background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 10px rgba(10,18,64,.9))}
+.flor{position:absolute;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.f1{left:-34px;bottom:-26px;width:110px;transform:rotate(-15deg)}
+.f2{left:-6px;bottom:52px;width:58px;transform:rotate(30deg)}
+.f3{right:-20px;top:30px;width:64px;transform:rotate(12deg)}
+.data-grande{margin:58px 0 4px;font:600 22px/1.2 "Playfair Display",serif;color:#fff}
+.data-grande em{font-style:italic;color:var(--rosa)}
+.sub{margin:0;color:var(--suave)}
+
+/* ONDA */
+.onda{display:block;width:100%;margin:26px 0 0;height:46px}
+
+/* CARTÕES */
+.cartao{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid var(--borda);border-radius:24px;padding:22px 18px;margin-top:22px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 40px rgba(5,8,40,.45);position:relative}
+h2{font:800 28px/1.1 "Playfair Display",serif;margin:0 0 4px;text-align:center;text-wrap:balance}
+h2 .s{font-family:"Great Vibes",cursive;font-weight:400;font-size:38px;color:var(--ouro)}
+.cartao>p.intro{text-align:center;color:var(--suave);margin:0 0 16px}
+.estrela{display:block;margin:0 auto 6px;width:26px;height:26px;fill:var(--ouro)}
+
+/* CONTAGEM */
+.contagem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.contagem div{text-align:center;padding:12px 2px 8px;border-radius:16px;background:linear-gradient(180deg,#2a3fb0,#3b2491);border:1px solid #ffffff22;box-shadow:inset 0 1px 0 #ffffff33}
+.contagem b{display:block;font:800 clamp(26px,8.5vw,36px)/1 "Playfair Display",serif;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.contagem span{font-size:12.5px;color:var(--suave);font-weight:600}
+.chegou{display:none;text-align:center;font:600 20px "Playfair Display",serif;color:var(--ouro)}
+
+/* DETALHES */
+.info{display:grid;gap:12px}
+.item{display:flex;gap:14px;align-items:flex-start;padding:12px;border-radius:16px;background:rgba(10,18,64,.35)}
+.ico{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--noite)}
+.ico svg{width:22px;height:22px}
+.item small{display:block;color:var(--rosa);font-weight:700;font-size:13px}
+.item strong{display:block;font-size:17px}
+.item p{margin:2px 0 0;color:var(--suave);font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.links a{flex:1 1 140px}
+
+/* BOTÕES E FORM */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 18px;border-radius:999px;border:0;font:700 16px Quicksand,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-ouro{background:var(--gold);color:#2a1650;box-shadow:0 8px 24px rgba(243,201,92,.35)}
+.btn-rosa{background:linear-gradient(135deg,var(--rosa),var(--rosa2));color:#fff;box-shadow:0 8px 24px rgba(255,79,154,.35)}
+.btn-vidro{background:var(--vidro);color:var(--tinta);border:1px solid #ffffff2a}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--azul-claro);outline-offset:2px}
+label.rot{display:block;font-weight:700;margin:16px 0 6px}
+label.rot span{color:var(--suave);font-weight:500}
+input[type=text],input[type=password],input[type=search],textarea{width:100%;font:500 16px Quicksand,sans-serif;color:var(--tinta);background:rgba(10,18,64,.55);border:1.5px solid #ffffff26;border-radius:14px;padding:13px 14px}
+input::placeholder,textarea::placeholder{color:#9a95c8}
+textarea{min-height:92px;resize:vertical}
+.escolha{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.escolha input{position:absolute;opacity:0;pointer-events:none}
+.escolha label{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:54px;padding:10px;border-radius:16px;border:1.5px solid #ffffff2a;background:rgba(10,18,64,.45);font-weight:700;cursor:pointer}
+.escolha input:checked+label{border-color:var(--ouro);background:linear-gradient(135deg,#3a2aa0,#5b2a8c);box-shadow:0 0 0 3px rgba(243,201,92,.25)}
+.escolha input:focus-visible+label{outline:3px solid var(--azul-claro)}
+.contador{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(10,18,64,.55);border:1.5px solid #ffffff26;border-radius:16px;padding:6px}
+.contador button{width:48px;height:48px;border-radius:12px;border:0;background:var(--gold);color:#2a1650;font:800 24px Quicksand;cursor:pointer}
+.contador output{font:800 26px "Playfair Display",serif;text-align:center;flex:1}
+.contador output small{display:block;font:600 12.5px Quicksand;color:var(--suave)}
+.erro{color:#ffb3c9;font-weight:600;min-height:1.4em;margin:10px 0 0;text-align:center}
+#enviar{width:100%;margin-top:16px;font-size:17px}
+.ok{text-align:center;display:none}
+.ok .grande{font:800 30px/1.1 "Playfair Display",serif;margin:8px 0}
+.ok .flor-ok{width:90px}
+.nota{font-size:13px;color:var(--suave);text-align:center;margin-top:12px}
+
+footer{text-align:center;margin-top:34px;color:var(--suave);font-size:14px}
+footer .ass{font-family:"Great Vibes",cursive;font-size:30px;color:var(--ouro)}
+.link-admin{background:none;border:0;color:#8f8ac0;font:600 13px Quicksand;text-decoration:underline;cursor:pointer;min-height:44px;padding:8px}
+
+/* CONFETE */
+.confete{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confete span{position:absolute;top:-30px;font-size:18px;animation:cai 2.8s ease-in forwards}
+@keyframes cai{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+
+/* ADMIN */
+.admin{position:fixed;inset:0;z-index:40;background:linear-gradient(180deg,#0a1240,#22155e);overflow-y:auto;display:none;padding:calc(16px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom))}
+.admin.aberto{display:block}
+.admin .topo{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:560px;margin:0 auto}
+.admin h3{font:800 24px "Playfair Display",serif;margin:0}
+.admin .corpo{max-width:560px;margin:14px auto 0}
+.numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.numeros div{background:var(--vidro);border:1px solid var(--borda);border-radius:16px;padding:12px 6px;text-align:center}
+.numeros b{display:block;font:800 30px/1 "Playfair Display",serif;color:var(--ouro)}
+.numeros span{font-size:12.5px;color:var(--suave);font-weight:600}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.filtros button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid #ffffff2a;background:var(--vidro);color:var(--tinta);font:600 14px Quicksand;cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--gold);color:#2a1650;border-color:transparent}
+.lista{display:grid;gap:10px;margin-top:8px}
+.conv{background:rgba(255,255,255,.07);border:1px solid #ffffff1f;border-radius:16px;padding:12px 14px}
+.conv .l1{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.conv .n{font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.tag{flex:none;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.tag.sim{background:#2bd08a2e;color:#8ff0c2}.tag.nao{background:#ff4f9a2e;color:#ffb3d3}
+.conv .q{font-size:13px;color:var(--suave);margin-top:2px}
+.conv .m{margin:8px 0 0;padding:8px 10px;border-left:3px solid var(--rosa);background:rgba(10,18,64,.4);border-radius:0 10px 10px 0;font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap}
+.conv .apagar{margin-top:8px;background:none;border:0;color:#ff9fc4;font:600 13px Quicksand;cursor:pointer;min-height:36px;padding:4px 0}
+.vazio{text-align:center;color:var(--suave);padding:30px 10px}
+.login{max-width:360px;margin:12vh auto 0;text-align:center}
+.login .btn{width:100%;margin-top:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg class="def" aria-hidden="true">
+  <defs>
+    <radialGradient id="pet" cx="50%" cy="85%" r="85%"><stop offset="0" stop-color="#c2185b"/><stop offset=".45" stop-color="#ff4f9a"/><stop offset="1" stop-color="#ffb3d6"/></radialGradient>
+    <radialGradient id="pet2" cx="50%" cy="85%" r="85%"><stop offset="0" stop-color="#b07a12"/><stop offset=".5" stop-color="#f3c95c"/><stop offset="1" stop-color="#fff1bf"/></radialGradient>
+    <symbol id="hibisco" viewBox="-50 -50 100 100">
+      <g fill="url(#pet)" stroke="#ffd1e6" stroke-width="1"><path d="M0 0 C-22 -12 -26 -40 -10 -46 C-4 -48 0 -44 0 -44 C0 -44 4 -48 10 -46 C26 -40 22 -12 0 0Z"/><path d="M0 0 C-22 -12 -26 -40 -10 -46 C-4 -48 0 -44 0 -44 C0 -44 4 -48 10 -46 C26 -40 22 -12 0 0Z" transform="rotate(72)"/><path d="M0 0 C-22 -12 -26 -40 -10 -46 C-4 -48 0 -44 0 -44 C0 -44 4 -48 10 -46 C26 -40 22 -12 0 0Z" transform="rotate(144)"/><path d="M0 0 C-22 -12 -26 -40 -10 -46 C-4 -48 0 -44 0 -44 C0 -44 4 -48 10 -46 C26 -40 22 -12 0 0Z" transform="rotate(216)"/><path d="M0 0 C-22 -12 -26 -40 -10 -46 C-4 -48 0 -44 0 -44 C0 -44 4 -48 10 -46 C26 -40 22 -12 0 0Z" transform="rotate(288)"/></g>
+      <circle r="6" fill="#7a0f3d"/><path d="M0 0 L14 -22" stroke="#f3c95c" stroke-width="2.5" stroke-linecap="round"/><circle cx="14" cy="-23" r="3.5" fill="#fff1bf"/><circle cx="10" cy="-27" r="2.2" fill="#fff1bf"/><circle cx="18" cy="-19" r="2.2" fill="#fff1bf"/>
+    </symbol>
+    <symbol id="hibisco-ouro" viewBox="-50 -50 100 100">
+      <g fill="url(#pet2)" stroke="#fff3c4" stroke-width="1"><path d="M0 0 C-22 -12 -26 -40 -10 -46 C-4 -48 0 -44 0 -44 C0 -44 4 -48 10 -46 C26 -40 22 -12 0 0Z"/><path d="M0 0 C-22 -12 -26 -40 -10 -46 C-4 -48 0 -44 0 -44 C0 -44 4 -48 10 -46 C26 -40 22 -12 0 0Z" transform="rotate(72)"/><path d="M0 0 C-22 -12 -26 -40 -10 -46 C-4 -48 0 -44 0 -44 C0 -44 4 -48 10 -46 C26 -40 22 -12 0 0Z" transform="rotate(144)"/><path d="M0 0 C-22 -12 -26 -40 -10 -46 C-4 -48 0 -44 0 -44 C0 -44 4 -48 10 -46 C26 -40 22 -12 0 0Z" transform="rotate(216)"/><path d="M0 0 C-22 -12 -26 -40 -10 -46 C-4 -48 0 -44 0 -44 C0 -44 4 -48 10 -46 C26 -40 22 -12 0 0Z" transform="rotate(288)"/></g>
+      <circle r="6" fill="#ff4f9a"/>
+    </symbol>
+    <symbol id="brilho" viewBox="-10 -10 20 20"><path d="M0 -10 C1 -2 2 -1 10 0 C2 1 1 2 0 10 C-1 2 -2 1 -10 0 C-2 -1 -1 -2 0 -10Z"/></symbol>
+  </defs>
+</svg>
+
+<div class="ceu" id="ceu" aria-hidden="true"></div>
+
+<main>
+  <header class="hero">
+    <p class="convite">Você está convidado(a) para comemorar os</p>
+    <h1 class="nome" id="nome">Karine</h1>
+    <div class="moldura">
+      <div class="anel" aria-hidden="true"></div>
+      <div class="arco"><div>
+        <img class="foto" src="foto.jpg" alt="Foto da aniversariante">
+      </div></div>
+      <svg class="flor f1" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#hibisco" x="-50" y="-50" width="100" height="100"/></svg>
+      <svg class="flor f2" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#hibisco-ouro" x="-50" y="-50" width="100" height="100"/></svg>
+      <svg class="flor f3" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#hibisco" x="-50" y="-50" width="100" height="100"/></svg>
+      <div class="dezoito" aria-label="18 anos">18</div>
+    </div>
+    <p class="data-grande" id="dataTexto">Sábado, <em>03 de abril</em></p>
+    <p class="sub" id="dataSub">às 19h · o aniversário é dia 29/03 ♥</p>
+    <svg class="onda" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 30 Q50 6 100 26 T200 26 T300 26 T400 22 V46 H0Z" fill="#5fa8ff" opacity=".25"/>
+      <path d="M0 36 Q50 18 100 34 T200 32 T300 36 T400 30 V46 H0Z" fill="#a98bff" opacity=".25"/>
+      <path d="M0 26 Q50 4 100 22 T200 22 T300 22 T400 18" fill="none" stroke="#f3c95c" stroke-width="1.5" opacity=".8"/>
+    </svg>
+  </header>
+
+  <section class="cartao" aria-labelledby="t-cont">
+    <svg class="estrela" aria-hidden="true"><use href="#brilho"/></svg>
+    <h2 id="t-cont">Falta pouco</h2>
+    <div class="contagem" id="contagem">
+      <div><b id="cd-d">--</b><span>dias</span></div>
+      <div><b id="cd-h">--</b><span>horas</span></div>
+      <div><b id="cd-m">--</b><span>min</span></div>
+      <div><b id="cd-s">--</b><span>seg</span></div>
+    </div>
+    <p class="chegou" id="chegou">É hoje! Vem comemorar ✨</p>
+  </section>
+
+  <section class="cartao" aria-labelledby="t-info">
+    <h2 id="t-info">A <span class="s">festa</span></h2>
+    <div class="info">
+      <div class="item"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+        <div><small>Quando</small><strong id="i-quando">Sábado, 03/04</strong><p id="i-hora">A partir das 19h</p></div></div>
+      <div class="item"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+        <div><small>Onde</small><strong id="i-local">Nome do local</strong><p id="i-end">Endereço completo</p></div></div>
+      <div class="item"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg></span>
+        <div><small>Traje</small><strong id="i-traje">Esporte fino</strong><p id="i-traje2">Um toque de azul, rosa ou dourado</p></div></div>
+    </div>
+    <div class="links">
+      <a class="btn btn-vidro" id="l-mapa" target="_blank" rel="noopener">Ver no mapa</a>
+      <a class="btn btn-vidro" id="l-agenda" target="_blank" rel="noopener">Salvar na agenda</a>
+    </div>
+  </section>
+
+  <section class="cartao" id="rsvp" aria-labelledby="t-rsvp">
+    <div id="formArea">
+      <h2 id="t-rsvp">Confirme sua <span class="s">presença</span></h2>
+      <p class="intro" id="prazo">Responda até 20 de março, por favor</p>
+      <form id="form" novalidate>
+        <label class="rot" for="f-nome">Seu nome</label>
+        <input type="text" id="f-nome" autocomplete="name" maxlength="80" placeholder="Nome e sobrenome">
+        <label class="rot">Você vai?</label>
+        <div class="escolha" role="radiogroup">
+          <input type="radio" name="vai" id="vai-s" value="s" checked><label for="vai-s">Vou sim! 🎉</label>
+          <input type="radio" name="vai" id="vai-n" value="n"><label for="vai-n">Não poderei 😢</label>
+        </div>
+        <div id="qtdBloco">
+          <label class="rot" id="qtd-rot">Quantas pessoas <span>(contando você)</span></label>
+          <div class="contador" aria-labelledby="qtd-rot">
+            <button type="button" id="menos" aria-label="Menos uma pessoa">−</button>
+            <output id="qtd" aria-live="polite">1<small>pessoa</small></output>
+            <button type="button" id="mais" aria-label="Mais uma pessoa">+</button>
+          </div>
+        </div>
+        <label class="rot" for="f-msg">Mensagem para a aniversariante <span>(opcional)</span></label>
+        <textarea id="f-msg" maxlength="500" placeholder="Deixe um recadinho carinhoso…"></textarea>
+        <p class="erro" id="erro" role="alert"></p>
+        <button class="btn btn-ouro" id="enviar" type="submit">Confirmar presença ✨</button>
+      </form>
+    </div>
+    <div class="ok" id="okArea" aria-live="polite">
+      <svg class="flor-ok" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#hibisco" x="-50" y="-50" width="100" height="100"/></svg>
+      <p class="grande" id="okTitulo">Presença confirmada!</p>
+      <p class="sub" id="okTexto">Mal podemos esperar para te ver lá.</p>
+      <div class="links" style="justify-content:center">
+        <button class="btn btn-rosa" type="button" id="outra">Confirmar outra pessoa</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ass" id="ass">com amor</div>
+    <p>Aniversário de verdade: 29/03 ♥ · Festa: 03/04</p>
+    <button class="link-admin" id="abrirAdmin" type="button">Área dos anfitriões</button>
+  </footer>
+</main>
+
+<div class="admin" id="admin" role="dialog" aria-modal="true" aria-labelledby="t-admin">
+  <div class="topo"><h3 id="t-admin">Lista de convidados</h3><button class="btn btn-vidro" id="fechar" type="button">Fechar</button></div>
+  <div class="corpo">
+    <form class="login" id="login">
+      <svg class="flor-ok" style="width:70px" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#hibisco-ouro" x="-50" y="-50" width="100" height="100"/></svg>
+      <p>Só para os anfitriões. Digite a senha:</p>
+      <input type="password" id="senha" autocomplete="current-password" placeholder="Senha">
+      <button class="btn btn-ouro" type="submit">Entrar</button>
+      <p class="erro" id="erroLogin" role="alert"></p>
+    </form>
+    <div id="painel" hidden>
+      <div class="numeros">
+        <div><b id="n-pessoas">0</b><span>pessoas vêm</span></div>
+        <div><b id="n-resp">0</b><span>respostas</span></div>
+        <div><b id="n-nao">0</b><span>não vão</span></div>
+      </div>
+      <input type="search" id="busca" placeholder="Buscar por nome…" aria-label="Buscar por nome">
+      <div class="filtros" id="filtros">
+        <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-f="sim" aria-pressed="false">Vão</button>
+        <button type="button" data-f="nao" aria-pressed="false">Não vão</button>
+        <button type="button" data-f="msg" aria-pressed="false">Com mensagem</button>
+      </div>
+      <div class="links"><button class="btn btn-vidro" type="button" id="atualizar">Atualizar</button><button class="btn btn-vidro" type="button" id="copiar">Copiar lista</button><button class="btn btn-vidro" type="button" id="sair">Sair</button></div>
+      <div class="lista" id="lista"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+/* =====================================================================
+   EDITE AQUI os dados da festa (o resto do site se ajusta sozinho)
+   ===================================================================== */
+// Cole aqui o link /exec do Apps Script (passo 2 do LEIA-ME)
+const API_URL = 'COLE_AQUI_O_LINK_DO_APPS_SCRIPT';
+
+const FESTA = {
+  nome: 'Karine',                        // nome da aniversariante
+  inicio: '2027-04-03T19:00:00-03:00',       // data e hora da festa (horário de Brasília)
+  fim: '2027-04-04T02:00:00-03:00',          // fim aproximado (para a agenda)
+  diaTexto: 'Sábado, 03 de abril',
+  hora: '19h',
+  local: 'Nome do local',
+  endereco: 'Rua Exemplo, 123 · Bairro · Cidade',
+  mapa: 'https://maps.google.com/?q=Rua+Exemplo+123',
+  traje: 'Esporte fino',
+  traje2: 'Um toque de azul, rosa ou dourado',
+  prazo: 'Responda até 20 de março, por favor',
+  assinatura: 'com amor'
+};
+/* ===================================================================== */
+
+const ABRIR_ADMIN = location.hash === '#admin' || new URLSearchParams(location.search).has('admin');
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const guarda = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},
+  sget(k){try{return sessionStorage.getItem(k)}catch(e){return null}},sset(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}};
+const servidor = async corpo => {
+  if (!/^https:\/\//.test(API_URL)) throw new Error('O site ainda não foi ligado à planilha');
+  let r;
+  try { r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corpo) }); }
+  catch (e) { throw new Error('Sem conexão'); }
+  const j = await r.json().catch(() => ({ ok: false, erro: 'Resposta inválida do servidor' }));
+  if (!j.ok) throw new Error(j.erro || 'Algo deu errado');
+  return j.dados;
+};
+const erroTexto = e => String((e && e.message) || e || 'Algo deu errado').replace(/^Error:\s*/, '').replace(/^Exception:\s*/, '');
+
+// Preenche textos
+const inicio = new Date(FESTA.inicio);
+$('nome').textContent = FESTA.nome;
+$('dataTexto').innerHTML = esc(FESTA.diaTexto.split(',')[0]) + ', <em>' + esc(FESTA.diaTexto.split(',').slice(1).join(',').trim()) + '</em>';
+$('dataSub').textContent = 'às ' + FESTA.hora + ' · o aniversário é dia 29/03 ♥';
+$('i-quando').textContent = FESTA.diaTexto;
+$('i-hora').textContent = 'A partir das ' + FESTA.hora;
+$('i-local').textContent = FESTA.local;
+$('i-end').textContent = FESTA.endereco;
+$('i-traje').textContent = FESTA.traje;
+$('i-traje2').textContent = FESTA.traje2;
+$('prazo').textContent = FESTA.prazo;
+$('ass').textContent = FESTA.assinatura;
+if (/^https:\/\//.test(FESTA.mapa)) $('l-mapa').href = FESTA.mapa; else $('l-mapa').hidden = true;
+const gcal = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+$('l-agenda').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('18 anos de ' + FESTA.nome) +
+  '&dates=' + gcal(inicio) + '/' + gcal(new Date(FESTA.fim)) + '&location=' + encodeURIComponent(FESTA.local + ' - ' + FESTA.endereco);
+
+// Céu estrelado
+const ceu = $('ceu');
+ceu.innerHTML = Array.from({length: 60}, () => {
+  const s = (Math.random() * 2 + 1).toFixed(1);
+  return '<i style="left:' + (Math.random()*100).toFixed(1) + '%;top:' + (Math.random()*100).toFixed(1) + '%;width:' + s + 'px;height:' + s + 'px;animation-delay:' + (Math.random()*3).toFixed(2) + 's"></i>';
+}).join('');
+
+// Contagem regressiva
+const dois = n => String(n).padStart(2, '0');
+const tique = () => {
+  const r = inicio - Date.now();
+  if (r <= 0) { $('contagem').hidden = true; $('chegou').style.display = 'block'; return; }
+  $('cd-d').textContent = Math.floor(r / 864e5);
+  $('cd-h').textContent = dois(Math.floor(r / 36e5) % 24);
+  $('cd-m').textContent = dois(Math.floor(r / 6e4) % 60);
+  $('cd-s').textContent = dois(Math.floor(r / 1e3) % 60);
+};
+tique(); setInterval(tique, 1000);
+
+// Formulário
+let qtd = 1;
+const mostraQtd = () => { $('qtd').innerHTML = qtd + '<small>' + (qtd === 1 ? 'pessoa' : 'pessoas') + '</small>'; };
+$('menos').onclick = () => { qtd = Math.max(1, qtd - 1); mostraQtd(); };
+$('mais').onclick = () => { qtd = Math.min(15, qtd + 1); mostraQtd(); };
+const vai = () => $('vai-s').checked;
+document.querySelectorAll('input[name=vai]').forEach(r => r.onchange = () => {
+  $('qtdBloco').hidden = !vai();
+  $('enviar').textContent = vai() ? 'Confirmar presença ✨' : 'Enviar resposta';
+});
+
+const confete = () => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('div'); c.className = 'confete';
+  const itens = ['✦','✧','♥','✿','★','✦'], cores = ['#f3c95c','#ff7eb9','#5fa8ff','#a98bff','#fff3c4'];
+  c.innerHTML = Array.from({length: 46}, (_, i) => '<span style="left:' + (Math.random()*100).toFixed(1) + '%;color:' + cores[i % cores.length] +
+    ';font-size:' + (14 + Math.random()*16).toFixed(0) + 'px;animation-delay:' + (Math.random()*0.8).toFixed(2) + 's">' + itens[i % itens.length] + '</span>').join('');
+  document.body.appendChild(c); setTimeout(() => c.remove(), 4000);
+};
+
+const mostraOk = (nome, foi, n) => {
+  $('formArea').style.display = 'none'; $('okArea').style.display = 'block';
+  const primeiro = esc(nome.split(' ')[0]);
+  if (foi) { $('okTitulo').innerHTML = 'Oba, ' + primeiro + '!'; $('okTexto').textContent = 'Presença confirmada para ' + n + (n === 1 ? ' pessoa' : ' pessoas') + '. Mal podemos esperar para te ver lá!'; }
+  else { $('okTitulo').innerHTML = 'Obrigado pelo aviso, ' + primeiro + '!'; $('okTexto').textContent = 'Que pena que não vai dar. Sua resposta foi registrada com carinho.'; }
+};
+const anterior = guarda.get('rsvp18');
+if (anterior) { try { const a = JSON.parse(anterior); mostraOk(a.nome, a.vai, a.pessoas); } catch (e) {} }
+
+$('outra').onclick = () => {
+  $('okArea').style.display = 'none'; $('formArea').style.display = 'block';
+  $('form').reset(); qtd = 1; mostraQtd(); $('qtdBloco').hidden = false; $('enviar').textContent = 'Confirmar presença ✨'; $('f-nome').focus();
+};
+
+$('form').onsubmit = async ev => {
+  ev.preventDefault();
+  const nome = $('f-nome').value.trim();
+  $('erro').textContent = '';
+  if (nome.length < 2) { $('erro').textContent = 'Escreva seu nome, por favor.'; $('f-nome').focus(); return; }
+  const dados = { nome, vai: vai(), pessoas: vai() ? qtd : 0, mensagem: $('f-msg').value.trim() };
+  const b = $('enviar'); b.disabled = true; const txt = b.textContent; b.textContent = 'Enviando…';
+  try {
+    await servidor({ acao: 'confirmar', dados });
+    guarda.set('rsvp18', JSON.stringify(dados));
+    mostraOk(nome, dados.vai, dados.pessoas);
+    if (dados.vai) confete();
+    $('rsvp').scrollIntoView({block: 'start'});
+  } catch (e) { $('erro').textContent = erroTexto(e) + '. Tente de novo.'; }
+  finally { b.disabled = false; b.textContent = txt; }
+};
+
+// Painel admin
+let dadosAdmin = [], filtro = 'todos';
+const abrir = () => { $('admin').classList.add('aberto'); document.body.style.overflow = 'hidden';
+  const s = guarda.sget('senha18'); if (s) carregar(s); else setTimeout(() => $('senha').focus(), 50); };
+const fechar = () => { $('admin').classList.remove('aberto'); document.body.style.overflow = ''; };
+$('abrirAdmin').onclick = abrir; $('fechar').onclick = fechar;
+$('sair').onclick = () => { guarda.sset('senha18', null); $('painel').hidden = true; $('login').hidden = false; $('senha').value = ''; };
+
+async function carregar(senha) {
+  $('erroLogin').textContent = '';
+  $('lista').innerHTML = '<p class="vazio">Carregando…</p>';
+  try {
+    dadosAdmin = await servidor({ acao: 'listar', senha });
+    guarda.sset('senha18', senha);
+    $('login').hidden = true; $('painel').hidden = false;
+    desenhar();
+  } catch (e) {
+    guarda.sset('senha18', null); $('painel').hidden = true; $('login').hidden = false;
+    $('erroLogin').textContent = erroTexto(e);
+  }
+}
+$('login').onsubmit = ev => { ev.preventDefault(); carregar($('senha').value); };
+$('atualizar').onclick = () => carregar(guarda.sget('senha18'));
+$('busca').oninput = () => desenhar();
+$('filtros').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; filtro = b.dataset.f;
+  $('filtros').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); desenhar(); };
+
+const quando = t => t ? new Date(t).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : '';
+function desenhar() {
+  const sim = dadosAdmin.filter(c => c.vai);
+  $('n-pessoas').textContent = sim.reduce((s, c) => s + c.pessoas, 0);
+  $('n-resp').textContent = dadosAdmin.length;
+  $('n-nao').textContent = dadosAdmin.length - sim.length;
+  const q = $('busca').value.trim().toLowerCase();
+  const lista = dadosAdmin.filter(c => (filtro === 'todos' || (filtro === 'sim' && c.vai) || (filtro === 'nao' && !c.vai) || (filtro === 'msg' && c.mensagem)) && (!q || c.nome.toLowerCase().includes(q)));
+  if (!dadosAdmin.length) { $('lista').innerHTML = '<p class="vazio">Ninguém respondeu ainda. Assim que alguém confirmar, aparece aqui.</p>'; return; }
+  if (!lista.length) { $('lista').innerHTML = '<p class="vazio">Nenhum convidado neste filtro.</p>'; return; }
+  $('lista').innerHTML = lista.map(c => '<div class="conv"><div class="l1"><span class="n">' + esc(c.nome) + '</span>' +
+    (c.vai ? '<span class="tag sim">' + c.pessoas + (c.pessoas === 1 ? ' pessoa' : ' pessoas') + '</span>' : '<span class="tag nao">Não vai</span>') + '</div>' +
+    '<div class="q">' + esc(quando(c.quando)) + '</div>' + (c.mensagem ? '<p class="m">' + esc(c.mensagem) + '</p>' : '') +
+    '<button class="apagar" type="button" data-id="' + esc(c.id) + '">Apagar</button></div>').join('');
+}
+$('lista').onclick = async ev => {
+  const b = ev.target.closest('.apagar'); if (!b) return;
+  if (!b.dataset.conf) { b.dataset.conf = '1'; b.textContent = 'Toque de novo para apagar'; setTimeout(() => { if (b.isConnected) { delete b.dataset.conf; b.textContent = 'Apagar'; } }, 4000); return; }
+  b.textContent = 'Apagando…';
+  try { await servidor({ acao: 'apagar', senha: guarda.sget('senha18'), id: b.dataset.id }); dadosAdmin = dadosAdmin.filter(c => c.id !== b.dataset.id); desenhar(); }
+  catch (e) { b.textContent = erroTexto(e); }
+};
+$('copiar').onclick = async () => {
+  const txt = dadosAdmin.filter(c => c.vai).map((c, i) => (i + 1) + '. ' + c.nome + ' (' + c.pessoas + ')').join('\n') + '\n\nTotal: ' + $('n-pessoas').textContent + ' pessoas';
+  try { await navigator.clipboard.writeText(txt); $('copiar').textContent = 'Copiado!'; } catch (e) { $('copiar').textContent = 'Não deu para copiar'; }
+  setTimeout(() => $('copiar').textContent = 'Copiar lista', 2000);
+};
+if (ABRIR_ADMIN) abrir();
+}
+</script>
+</body>
+</html>
