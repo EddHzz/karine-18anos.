@@ -223,8 +223,6 @@ footer .ass{font-family:"Great Vibes",cursive;font-size:30px;color:var(--ouro)}
         <div><small>Quando</small><strong id="i-quando">Sábado, 03/04</strong><p id="i-hora">A partir das 19h</p></div></div>
       <div class="item"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
         <div><small>Onde</small><strong id="i-local">Nome do local</strong><p id="i-end">Endereço completo</p></div></div>
-      <div class="item"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg></span>
-        <div><small>Traje</small><strong id="i-traje">Esporte fino</strong><p id="i-traje2">Um toque de azul, rosa ou dourado</p></div></div>
     </div>
     <div class="links">
       <a class="btn btn-vidro" id="l-mapa" target="_blank" rel="noopener">Ver no mapa</a>
@@ -303,8 +301,6 @@ const FESTA = {
   local: 'Nome do local',
   endereco: 'Rua Exemplo, 123 · Bairro · Cidade',
   mapa: 'https://maps.google.com/?q=Rua+Exemplo+123',
-  traje: 'Esporte fino',
-  traje2: 'Um toque de azul, rosa ou dourado',
   prazo: 'Responda até 20 de março, por favor',
   assinatura: 'Karine 18tou'
 };
@@ -335,8 +331,6 @@ $('i-quando').textContent = FESTA.diaTexto;
 $('i-hora').textContent = 'A partir das ' + FESTA.hora;
 $('i-local').textContent = FESTA.local;
 $('i-end').textContent = FESTA.endereco;
-$('i-traje').textContent = FESTA.traje;
-$('i-traje2').textContent = FESTA.traje2;
 $('prazo').textContent = FESTA.prazo;
 $('ass').textContent = FESTA.assinatura;
 if (/^https:\/\//.test(FESTA.mapa)) $('l-mapa').href = FESTA.mapa; else $('l-mapa').hidden = true;
