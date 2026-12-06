@@ -123,6 +123,8 @@ textarea{min-height:92px;resize:vertical}
 .st4{top:-62px;right:34px;width:74px;transform:rotate(4deg)}
 .st5{position:relative;display:block;margin:0 auto 6px;width:210px}
 .st6{position:fixed;z-index:0;bottom:-6px;left:-10px;width:min(38vw,170px);opacity:.3;filter:none}
+.obs{margin:12px 2px 0;font-size:13.5px;line-height:1.45;color:var(--suave);text-align:center}
+.obs b{color:#ffb3d6}
 .erro{color:#ffd1e6;font-weight:600;min-height:1.4em;margin:10px 0 0;text-align:center}
 #enviar{width:100%;margin-top:16px;font-size:17px}
 .ok{text-align:center;display:none}
@@ -258,6 +260,7 @@ footer .ass{font-family:"Great Vibes",cursive;font-size:30px;color:var(--ouro)}
         <input type="email" id="f-email" autocomplete="email" inputmode="email" maxlength="120" placeholder="seuemail@exemplo.com">
         <p class="erro" id="erro" role="alert"></p>
         <button class="btn btn-ouro" id="enviar" type="submit">Confirmar presença ✨</button>
+        <p class="obs"><b>Obs.:</b> a confirmação é individual. Cada pessoa convidada confirma com o próprio nome e e-mail, mesmo sendo casal, namorados ou parentes.</p>
       </form>
     </div>
     <div class="ok" id="okArea" aria-live="polite">
