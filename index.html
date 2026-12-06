@@ -50,6 +50,11 @@ svg.def{position:absolute;width:0;height:0}
 .anel::before,.anel::after{content:"✦";position:absolute;color:var(--ouro);font-size:20px;top:-12px;left:50%}
 .anel::after{top:auto;bottom:-12px;color:var(--rosa)}
 @keyframes gira{to{transform:rotate(360deg)}}
+.moldura{perspective:1300px}
+.moeda{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.45,.05,.2,1);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.moeda.virada{transform:rotateY(180deg)}
+.face{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.verso{transform:rotateY(180deg)}
 .arco{position:absolute;inset:0;padding:7px;border-radius:999px 999px 28px 28px;background:var(--gold);box-shadow:0 0 0 2px #fff3 inset,0 20px 50px rgba(27,42,120,.55),0 0 60px rgba(127,216,238,.55)}
 .arco>div{width:100%;height:100%;border-radius:999px 999px 22px 22px;overflow:hidden;border:3px solid var(--noite);background:#223}
 .foto{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
@@ -185,9 +190,10 @@ footer .ass{font-family:"Great Vibes",cursive;font-size:30px;color:var(--ouro)}
     <h1 class="nome" id="nome">Karine <span class="tou">18tou</span></h1>
     <div class="moldura">
       <div class="anel" aria-hidden="true"></div>
-      <div class="arco"><div>
-        <img class="foto" src="foto.jpg" alt="Foto da aniversariante">
-      </div></div>
+      <div class="moeda" id="moeda" role="button" tabindex="0" aria-label="Virar a foto">
+        <div class="arco face"><div><img class="foto" src="foto.jpg" alt="Foto da aniversariante"></div></div>
+        <div class="arco face verso"><div><img class="foto" src="foto2.jpg" alt="Outra foto da aniversariante"></div></div>
+      </div>
       <svg class="flor f1" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#hibisco" x="-50" y="-50" width="100" height="100"/></svg>
       <svg class="flor f2" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#hibisco-ouro" x="-50" y="-50" width="100" height="100"/></svg>
       <svg class="flor f3" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#hibisco" x="-50" y="-50" width="100" height="100"/></svg>
@@ -356,6 +362,14 @@ const tique = () => {
   $('cd-s').textContent = dois(Math.floor(r / 1e3) % 60);
 };
 tique(); setInterval(tique, 1000);
+
+// Moldura que gira como moeda (sozinha a cada 4s, ou ao tocar)
+const moeda = $('moeda');
+const vira = () => moeda.classList.toggle('virada');
+let giro = setInterval(vira, 4000);
+const toque = () => { vira(); clearInterval(giro); giro = setInterval(vira, 4000); };
+moeda.onclick = toque;
+moeda.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toque(); } };
 
 // Formulário
 
