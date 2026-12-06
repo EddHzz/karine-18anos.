@@ -105,17 +105,9 @@ label.rot span{color:var(--suave);font-weight:500}
 input[type=text],input[type=email],input[type=password],input[type=search],textarea{width:100%;font:500 16px Quicksand,sans-serif;color:var(--tinta);background:rgba(27,42,120,.55);border:1.5px solid #ffffff26;border-radius:14px;padding:13px 14px}
 input::placeholder,textarea::placeholder{color:#a9b8ea}
 textarea{min-height:92px;resize:vertical}
-.contador{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(27,42,120,.55);border:1.5px solid #ffffff26;border-radius:16px;padding:6px}
-.contador button{width:48px;height:48px;border-radius:12px;border:0;background:var(--gold);color:#1b2a78;font:800 24px Quicksand;cursor:pointer}
-.contador output{font:800 26px "Playfair Display",serif;text-align:center;flex:1}
-.contador output small{display:block;font:600 12.5px Quicksand;color:var(--suave)}
-.acomp{display:grid;gap:10px;margin-top:10px}
-.acomp .linha{padding:12px;border-radius:16px;background:rgba(27,42,120,.45);border:1px solid #ff7eb966;display:grid;gap:8px}
-.acomp .linha b{font-size:14px;color:#ffb3d6}
-select{width:100%;font:500 16px Quicksand,sans-serif;color:var(--tinta);background:rgba(27,42,120,.55);border:1.5px solid #ffffff40;border-radius:14px;padding:12px 14px;min-height:48px}
-select option{color:#1b2a78}
-.conv .ac{margin:6px 0 0;padding:0;list-style:none;font-size:14.5px}
-.conv .ac li{padding:3px 0}.conv .ac li span{color:#ffb3d6}
+.aviso{margin:0 0 16px;padding:14px 12px;border-radius:16px;text-align:center;background:linear-gradient(135deg,var(--rosa),var(--rosa2));color:#fff;box-shadow:0 8px 22px rgba(255,79,154,.35);border:2px solid #ffd1e6}
+.aviso b{display:block;font:800 19px/1.2 "Playfair Display",serif;letter-spacing:.02em}
+.aviso span{display:block;font-size:14px;margin-top:4px}
 .erro{color:#ffd1e6;font-weight:600;min-height:1.4em;margin:10px 0 0;text-align:center}
 #enviar{width:100%;margin-top:16px;font-size:17px}
 .ok{text-align:center;display:none}
@@ -231,19 +223,13 @@ footer .ass{font-family:"Great Vibes",cursive;font-size:30px;color:var(--ouro)}
   <section class="cartao" id="rsvp" aria-labelledby="t-rsvp">
     <div id="formArea">
       <h2 id="t-rsvp">Confirme sua <span class="s">presença</span></h2>
+      <div class="aviso" role="note"><b>CONVIDADO, NÃO CONVIDA</b><span>O convite é só para você. Por favor, não leve acompanhantes.</span></div>
       <p class="intro" id="prazo">Responda até 20 de março, por favor</p>
       <form id="form" novalidate>
         <label class="rot" for="f-nome">Nome completo</label>
         <input type="text" id="f-nome" autocomplete="name" maxlength="80" placeholder="Nome e sobrenome">
         <label class="rot" for="f-email">E-mail <span>(a confirmação chega nele)</span></label>
         <input type="email" id="f-email" autocomplete="email" inputmode="email" maxlength="120" placeholder="seuemail@exemplo.com">
-        <label class="rot" id="qtd-rot">Vai levar acompanhantes?</label>
-        <div class="contador" aria-labelledby="qtd-rot">
-          <button type="button" id="menos" aria-label="Menos um acompanhante">−</button>
-          <output id="qtd" aria-live="polite">0<small>acompanhantes</small></output>
-          <button type="button" id="mais" aria-label="Mais um acompanhante">+</button>
-        </div>
-        <div class="acomp" id="acomp"></div>
         <p class="erro" id="erro" role="alert"></p>
         <button class="btn btn-ouro" id="enviar" type="submit">Confirmar presença ✨</button>
       </form>
@@ -276,10 +262,8 @@ footer .ass{font-family:"Great Vibes",cursive;font-size:30px;color:var(--ouro)}
       <p class="erro" id="erroLogin" role="alert"></p>
     </form>
     <div id="painel" hidden>
-      <div class="numeros">
-        <div><b id="n-pessoas">0</b><span>pessoas no total</span></div>
-        <div><b id="n-resp">0</b><span>confirmações</span></div>
-        <div><b id="n-acomp">0</b><span>acompanhantes</span></div>
+      <div class="numeros" style="grid-template-columns:1fr">
+        <div><b id="n-resp">0</b><span>presenças confirmadas</span></div>
       </div>
       <input type="search" id="busca" placeholder="Buscar por nome…" aria-label="Buscar por nome">
       <div class="links"><button class="btn btn-vidro" type="button" id="atualizar">Atualizar</button><button class="btn btn-vidro" type="button" id="copiar">Copiar lista</button><button class="btn btn-vidro" type="button" id="sair">Sair</button></div>
@@ -366,28 +350,6 @@ const tique = () => {
 tique(); setInterval(tique, 1000);
 
 // Formulário
-const RELACOES = ['Marido', 'Esposa', 'Namorado(a)', 'Noivo(a)', 'Filho(a)', 'Pai', 'Mãe', 'Irmão(ã)', 'Primo(a)', 'Tio(a)', 'Avô/Avó', 'Amigo(a)', 'Outro'];
-let qtd = 0;
-const acompAtuais = () => [...document.querySelectorAll('#acomp .linha')].map(l => ({
-  nome: l.querySelector('input').value.trim(),
-  relacao: l.querySelector('select').value === 'Outro' ? (l.querySelector('.outro').value.trim() || 'Outro') : l.querySelector('select').value
-}));
-const desenhaAcomp = () => {
-  const antes = [...document.querySelectorAll('#acomp .linha')].map(l => [l.querySelector('input').value, l.querySelector('select').value, l.querySelector('.outro').value]);
-  $('qtd').innerHTML = qtd + '<small>' + (qtd === 1 ? 'acompanhante' : 'acompanhantes') + '</small>';
-  $('acomp').innerHTML = Array.from({length: qtd}, (_, i) => '<div class="linha"><b>Acompanhante ' + (i + 1) + '</b>' +
-    '<input type="text" maxlength="80" placeholder="Nome completo" aria-label="Nome completo do acompanhante ' + (i + 1) + '">' +
-    '<select aria-label="Relação com você"><option value="">Quem é? (marido, filho…)</option>' + RELACOES.map(r => '<option>' + r + '</option>').join('') + '</select>' +
-    '<input type="text" class="outro" maxlength="40" placeholder="Descreva (ex.: enteado, colega)" hidden aria-label="Descrição"></div>').join('');
-  document.querySelectorAll('#acomp .linha').forEach((l, i) => {
-    const s = l.querySelector('select'), o = l.querySelector('.outro');
-    if (antes[i]) { l.querySelector('input').value = antes[i][0]; s.value = antes[i][1]; o.value = antes[i][2]; }
-    o.hidden = s.value !== 'Outro';
-    s.onchange = () => { o.hidden = s.value !== 'Outro'; if (!o.hidden) o.focus(); };
-  });
-};
-$('menos').onclick = () => { qtd = Math.max(0, qtd - 1); desenhaAcomp(); };
-$('mais').onclick = () => { qtd = Math.min(10, qtd + 1); desenhaAcomp(); const l = document.querySelectorAll('#acomp .linha'); l[l.length - 1].querySelector('input').focus({preventScroll: false}); };
 
 const confete = () => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -398,18 +360,18 @@ const confete = () => {
   document.body.appendChild(c); setTimeout(() => c.remove(), 4000);
 };
 
-const mostraOk = (nome, n, email, mandou) => {
+const mostraOk = (nome, email, mandou) => {
   $('formArea').style.display = 'none'; $('okArea').style.display = 'block';
   $('okTitulo').innerHTML = 'Oba, ' + esc(nome.split(' ')[0]) + '!';
-  $('okTexto').textContent = 'Presença confirmada para ' + n + (n === 1 ? ' pessoa' : ' pessoas') + '. ' +
+  $('okTexto').textContent = 'Sua presença está confirmada. ' +
     (mandou === false ? 'Não conseguimos enviar o e-mail, mas sua presença está garantida.' : 'Enviamos a confirmação para ' + email + '.') + ' Mal podemos esperar para te ver lá!';
 };
 const anterior = guarda.get('rsvp18b');
-if (anterior) { try { const a = JSON.parse(anterior); mostraOk(a.nome, a.pessoas, a.email, a.mandou); } catch (e) {} }
+if (anterior) { try { const a = JSON.parse(anterior); mostraOk(a.nome, a.email, a.mandou); } catch (e) {} }
 
 $('outra').onclick = () => {
   $('okArea').style.display = 'none'; $('formArea').style.display = 'block';
-  $('form').reset(); qtd = 0; desenhaAcomp(); $('f-nome').focus();
+  $('form').reset(); $('f-nome').focus();
 };
 
 $('form').onsubmit = async ev => {
@@ -420,19 +382,13 @@ $('form').onsubmit = async ev => {
   $('erro').textContent = '';
   if (nome.split(' ').filter(p => p.length > 1).length < 2) return falha('Escreva seu nome completo (nome e sobrenome).', $('f-nome'));
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return falha('Confira seu e-mail, ele parece incompleto.', $('f-email'));
-  const acompanhantes = acompAtuais();
-  const linhas = document.querySelectorAll('#acomp .linha');
-  for (let i = 0; i < acompanhantes.length; i++) {
-    if (acompanhantes[i].nome.split(/\s+/).filter(p => p.length > 1).length < 2) return falha('Escreva o nome completo do acompanhante ' + (i + 1) + '.', linhas[i].querySelector('input'));
-    if (!acompanhantes[i].relacao) return falha('Diga quem é o acompanhante ' + (i + 1) + ' (marido, filho…).', linhas[i].querySelector('select'));
-  }
-  const dados = { nome, email, acompanhantes, pessoas: 1 + acompanhantes.length };
+  const dados = { nome, email };
   const b = $('enviar'); b.disabled = true; const txt = b.textContent; b.textContent = 'Enviando…';
   try {
     const r = await servidor({ acao: 'confirmar', dados });
     const mandou = !(r && r.emailEnviado === false);
-    guarda.set('rsvp18b', JSON.stringify({ nome, email, pessoas: dados.pessoas, mandou }));
-    mostraOk(nome, dados.pessoas, email, mandou);
+    guarda.set('rsvp18b', JSON.stringify({ nome, email, mandou }));
+    mostraOk(nome, email, mandou);
     confete();
     $('rsvp').scrollIntoView({block: 'start'});
   } catch (e) { $('erro').textContent = erroTexto(e) + '. Tente de novo.'; }
@@ -466,18 +422,13 @@ $('busca').oninput = () => desenhar();
 
 const quando = t => t ? new Date(t).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : '';
 function desenhar() {
-  const total = dadosAdmin.reduce((s, c) => s + c.pessoas, 0);
-  $('n-pessoas').textContent = total;
   $('n-resp').textContent = dadosAdmin.length;
-  $('n-acomp').textContent = total - dadosAdmin.length;
   const q = $('busca').value.trim().toLowerCase();
-  const lista = dadosAdmin.filter(c => !q || c.nome.toLowerCase().includes(q) || c.acompanhantes.some(a => a.nome.toLowerCase().includes(q)));
+  const lista = dadosAdmin.filter(c => !q || c.nome.toLowerCase().includes(q));
   if (!dadosAdmin.length) { $('lista').innerHTML = '<p class="vazio">Ninguém confirmou ainda. Assim que alguém confirmar, aparece aqui.</p>'; return; }
   if (!lista.length) { $('lista').innerHTML = '<p class="vazio">Ninguém com esse nome.</p>'; return; }
-  $('lista').innerHTML = lista.map(c => '<div class="conv"><div class="l1"><span class="n">' + esc(c.nome) + '</span>' +
-    '<span class="tag sim">' + c.pessoas + (c.pessoas === 1 ? ' pessoa' : ' pessoas') + '</span></div>' +
+  $('lista').innerHTML = lista.map(c => '<div class="conv"><div class="l1"><span class="n">' + esc(c.nome) + '</span></div>' +
     '<div class="q">' + esc(c.email) + ' · ' + esc(quando(c.quando)) + '</div>' +
-    (c.acompanhantes.length ? '<ul class="ac">' + c.acompanhantes.map(a => '<li>+ ' + esc(a.nome) + ' <span>(' + esc(a.relacao) + ')</span></li>').join('') + '</ul>' : '') +
     '<button class="apagar" type="button" data-id="' + esc(c.id) + '">Apagar</button></div>').join('');
 }
 $('lista').onclick = async ev => {
@@ -488,7 +439,7 @@ $('lista').onclick = async ev => {
   catch (e) { b.textContent = erroTexto(e); }
 };
 $('copiar').onclick = async () => {
-  let i = 0; const txt = dadosAdmin.slice().reverse().map(c => [++i + '. ' + c.nome].concat(c.acompanhantes.map(a => '   + ' + a.nome + ' (' + a.relacao + ')')).join('\n')).join('\n') + '\n\nTotal: ' + $('n-pessoas').textContent + ' pessoas';
+  let i = 0; const txt = dadosAdmin.slice().reverse().map(c => ++i + '. ' + c.nome).join('\n') + '\n\nTotal: ' + dadosAdmin.length + ' confirmados';
   try { await navigator.clipboard.writeText(txt); $('copiar').textContent = 'Copiado!'; } catch (e) { $('copiar').textContent = 'Não deu para copiar'; }
   setTimeout(() => $('copiar').textContent = 'Copiar lista', 2000);
 };
