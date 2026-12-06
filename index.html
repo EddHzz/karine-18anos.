@@ -158,6 +158,13 @@ footer .ass{font-family:"Great Vibes",cursive;font-size:30px;color:var(--ouro)}
 .conv .q{font-size:13px;color:var(--suave);margin-top:2px}
 .conv .m{margin:8px 0 0;padding:8px 10px;border-left:3px solid var(--rosa);background:rgba(27,42,120,.4);border-radius:0 10px 10px 0;font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap}
 .conv .apagar{margin-top:8px;background:none;border:0;color:#ff9fc4;font:600 13px Quicksand;cursor:pointer;min-height:36px;padding:4px 0}
+.conv.fora{opacity:.75;border-color:#ff7eb966}
+.conv .tag.nao{background:#ff4f9a40;color:#ffd1e6}
+.acoes{display:flex;gap:16px;flex-wrap:wrap}
+.conv .desc{margin-top:8px;background:none;border:0;color:#ffd1e6;font:700 13px Quicksand;cursor:pointer;min-height:36px;padding:4px 0}
+.motivo-box{margin-top:8px;display:grid;gap:8px}
+.motivo-box textarea{min-height:80px}
+.motivo-box .btn{min-height:42px;font-size:14px}
 .vazio{text-align:center;color:var(--suave);padding:30px 10px}
 .login{max-width:360px;margin:12vh auto 0;text-align:center}
 .login .btn{width:100%;margin-top:12px}
@@ -282,8 +289,9 @@ footer .ass{font-family:"Great Vibes",cursive;font-size:30px;color:var(--ouro)}
       <p class="erro" id="erroLogin" role="alert"></p>
     </form>
     <div id="painel" hidden>
-      <div class="numeros" style="grid-template-columns:1fr">
+      <div class="numeros" style="grid-template-columns:1fr 1fr">
         <div><b id="n-resp">0</b><span>presenças confirmadas</span></div>
+        <div><b id="n-desc">0</b><span>desconvidados</span></div>
       </div>
       <input type="search" id="busca" placeholder="Buscar por nome…" aria-label="Buscar por nome">
       <div class="links"><button class="btn btn-vidro" type="button" id="atualizar">Atualizar</button><button class="btn btn-vidro" type="button" id="copiar">Copiar lista</button><button class="btn btn-vidro" type="button" id="sair">Sair</button></div>
@@ -447,16 +455,41 @@ $('busca').oninput = () => desenhar();
 
 const quando = t => t ? new Date(t).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : '';
 function desenhar() {
-  $('n-resp').textContent = dadosAdmin.length;
+  const fora = dadosAdmin.filter(c => c.desconvidado);
+  $('n-resp').textContent = dadosAdmin.length - fora.length;
+  $('n-desc').textContent = fora.length;
   const q = $('busca').value.trim().toLowerCase();
-  const lista = dadosAdmin.filter(c => !q || c.nome.toLowerCase().includes(q));
+  const lista = dadosAdmin.filter(c => !q || c.nome.toLowerCase().includes(q)).sort((a, b) => a.desconvidado - b.desconvidado);
   if (!dadosAdmin.length) { $('lista').innerHTML = '<p class="vazio">Ninguém confirmou ainda. Assim que alguém confirmar, aparece aqui.</p>'; return; }
   if (!lista.length) { $('lista').innerHTML = '<p class="vazio">Ninguém com esse nome.</p>'; return; }
-  $('lista').innerHTML = lista.map(c => '<div class="conv"><div class="l1"><span class="n">' + esc(c.nome) + '</span></div>' +
+  $('lista').innerHTML = lista.map(c => '<div class="conv' + (c.desconvidado ? ' fora' : '') + '" data-id="' + esc(c.id) + '"><div class="l1"><span class="n">' + esc(c.nome) + '</span>' +
+    (c.desconvidado ? '<span class="tag nao">Desconvidado</span>' : '<span class="tag sim">Confirmado</span>') + '</div>' +
     '<div class="q">' + esc(c.email) + ' · ' + esc(quando(c.quando)) + '</div>' +
-    '<button class="apagar" type="button" data-id="' + esc(c.id) + '">Apagar</button></div>').join('');
+    (c.desconvidado && c.motivo ? '<p class="m">Motivo: ' + esc(c.motivo) + '</p>' : '') +
+    '<div class="acoes">' + (c.desconvidado ? '' : '<button class="desc" type="button">Desconvidar</button>') +
+    '<button class="apagar" type="button" data-id="' + esc(c.id) + '">Apagar</button></div></div>').join('');
 }
 $('lista').onclick = async ev => {
+  const d = ev.target.closest('.desc');
+  if (d) {
+    const card = d.closest('.conv'); if (card.querySelector('.motivo-box')) return;
+    const box = document.createElement('div'); box.className = 'motivo-box';
+    box.innerHTML = '<textarea maxlength="600" placeholder="Motivo (vai no e-mail para a pessoa)" aria-label="Motivo do desconvite"></textarea>' +
+      '<div class="links"><button class="btn btn-rosa confirma" type="button">Desconvidar e enviar e-mail</button><button class="btn btn-vidro cancelar" type="button">Cancelar</button></div><p class="erro"></p>';
+    card.appendChild(box); box.querySelector('textarea').focus();
+    box.querySelector('.cancelar').onclick = () => box.remove();
+    box.querySelector('.confirma').onclick = async () => {
+      const motivo = box.querySelector('textarea').value.trim(), btn = box.querySelector('.confirma');
+      if (motivo.length < 3) { box.querySelector('.erro').textContent = 'Escreva o motivo.'; return; }
+      btn.disabled = true; btn.textContent = 'Enviando…';
+      try {
+        await servidor({ acao: 'desconvidar', senha: guarda.sget('senha18'), id: card.dataset.id, motivo });
+        const c = dadosAdmin.find(x => x.id === card.dataset.id); if (c) { c.desconvidado = true; c.motivo = motivo; }
+        desenhar();
+      } catch (e) { box.querySelector('.erro').textContent = erroTexto(e); btn.disabled = false; btn.textContent = 'Desconvidar e enviar e-mail'; }
+    };
+    return;
+  }
   const b = ev.target.closest('.apagar'); if (!b) return;
   if (!b.dataset.conf) { b.dataset.conf = '1'; b.textContent = 'Toque de novo para apagar'; setTimeout(() => { if (b.isConnected) { delete b.dataset.conf; b.textContent = 'Apagar'; } }, 4000); return; }
   b.textContent = 'Apagando…';
@@ -464,7 +497,7 @@ $('lista').onclick = async ev => {
   catch (e) { b.textContent = erroTexto(e); }
 };
 $('copiar').onclick = async () => {
-  let i = 0; const txt = dadosAdmin.slice().reverse().map(c => ++i + '. ' + c.nome).join('\n') + '\n\nTotal: ' + dadosAdmin.length + ' confirmados';
+  const ok = dadosAdmin.filter(c => !c.desconvidado); let i = 0; const txt = ok.slice().reverse().map(c => ++i + '. ' + c.nome).join('\n') + '\n\nTotal: ' + ok.length + ' confirmados';
   try { await navigator.clipboard.writeText(txt); $('copiar').textContent = 'Copiado!'; } catch (e) { $('copiar').textContent = 'Não deu para copiar'; }
   setTimeout(() => $('copiar').textContent = 'Copiar lista', 2000);
 };
