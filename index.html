@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Karine 18tou ✨</title>
-<meta name="theme-color" content="#0a1240">
+<meta name="theme-color" content="#4f72d4">
 <meta name="description" content="Confirme sua presença na minha festa de 18 anos!">
 <!-- Prévia do link no WhatsApp: troque o endereço pelo link final da Vercel -->
 <meta property="og:title" content="Karine 18tou ✨ Você está convidado(a)!">
@@ -17,23 +17,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: festa de 18 anos, noite tropical azul e roxa, brilho dourado e flores rosa.
-   IDEA: um convite de gala na praia à noite: estrelas, ondas e hibiscos.
+   IDEA: um convite de luau havaiano: céu azul, ondas, estrelas e hibiscos (cores do Stitch).
    PICTURE: a foto dela numa moldura em arco dourada, com um "18" enorme e flores.
-   COLOUR/TYPE: azul-noite e roxo, dourado de destaque, rosa nas flores; Great Vibes + Playfair + Quicksand.
+   COLOUR/TYPE: azul royal, azul-claro (barriga), lilás (orelhas), marinho (nariz) + dourado e rosa; Great Vibes + Playfair + Quicksand.
    LAYOUT: uma coluna para celular; foto, contagem, detalhes, formulário, rodapé. */
 :root{
-  --noite:#0a1240; --azul:#1f4fd1; --azul-claro:#5fa8ff; --roxo:#4b2a9c; --lilas:#a98bff;
+  --noite:#1b2a78; --azul:#4f72d4; --azul-claro:#7fd8ee; --ciano:#33c3ea; --roxo:#8a6cc9; --lilas:#a98bdb; --ceu:#aad6ff;
   --ouro:#f3c95c; --ouro2:#c9952b; --rosa:#ff7eb9; --rosa2:#ff4f9a;
-  --tinta:#f4f1ff; --suave:#c8c3ee; --vidro:rgba(255,255,255,.08); --borda:rgba(243,201,92,.35);
+  --tinta:#ffffff; --suave:#e2ecff; --vidro:rgba(255,255,255,.08); --borda:rgba(127,216,238,.55);
   --gold:linear-gradient(135deg,#fff3c4 0%,#f3c95c 30%,#c9952b 60%,#ffe9a3 85%,#c9952b 100%);
   color-scheme:dark;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--tinta);font:16px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background:#151a5e}
+body{margin:0;color:var(--tinta);font:16px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background:#4f72d4}
 html{overflow-x:clip}
 .ceu{position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(120% 60% at 50% 0%,#3a2a9e 0%,transparent 60%),radial-gradient(90% 50% at 100% 60%,#6a2a8c66 0%,transparent 70%),linear-gradient(180deg,#0a1240 0%,#151a5e 45%,#2a1a6e 100%)}
+  background:radial-gradient(90% 40% at 50% 0%,#7fd8ee66 0%,transparent 70%),radial-gradient(70% 40% at 0% 55%,#a98bdb55 0%,transparent 70%),radial-gradient(70% 40% at 100% 85%,#ff7eb955 0%,transparent 70%),radial-gradient(60% 30% at 100% 25%,#ff7eb944 0%,transparent 70%),linear-gradient(180deg,#3f62c8 0%,#4f72d4 40%,#5f88e0 75%,#7fb0f0 100%)}
 .ceu i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7;animation:pisca 3s ease-in-out infinite}
 @keyframes pisca{50%{opacity:.15;transform:scale(.6)}}
 main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:0 18px calc(40px + env(safe-area-inset-bottom))}
@@ -41,51 +41,53 @@ svg.def{position:absolute;width:0;height:0}
 
 /* HERO */
 .hero{overflow-x:clip;text-align:center;padding:calc(34px + env(safe-area-inset-top)) 0 10px;position:relative}
-.convite{font-weight:600;letter-spacing:.04em;color:var(--suave);font-size:15px;margin:0}
+.convite{display:inline-block;font-weight:700;color:#fff;font-size:14.5px;margin:0;padding:6px 16px;border-radius:999px;background:linear-gradient(135deg,var(--rosa),var(--rosa2));box-shadow:0 4px 14px rgba(27,42,120,.35)}
+.nome .tou{font:italic 600 .5em "Playfair Display",serif;margin-left:.12em}
 .nome{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(54px,16vw,78px);line-height:1.05;margin:4px 0 6px;
-  background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px rgba(243,201,92,.35))}
+  background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #1b2a78) drop-shadow(0 4px 14px rgba(27,42,120,.6))}
 .moldura{position:relative;width:min(78vw,330px);margin:22px auto 0;aspect-ratio:3/4.1}
-.anel{position:absolute;inset:-22px;border-radius:50%;border:1.5px dashed rgba(243,201,92,.45);animation:gira 40s linear infinite}
+.anel{position:absolute;inset:-22px;border-radius:50%;border:2px dashed rgba(127,216,238,.8);animation:gira 40s linear infinite}
 .anel::before,.anel::after{content:"✦";position:absolute;color:var(--ouro);font-size:20px;top:-12px;left:50%}
 .anel::after{top:auto;bottom:-12px;color:var(--rosa)}
 @keyframes gira{to{transform:rotate(360deg)}}
-.arco{position:absolute;inset:0;padding:7px;border-radius:999px 999px 28px 28px;background:var(--gold);box-shadow:0 0 0 2px #fff3 inset,0 20px 60px rgba(0,0,0,.5),0 0 60px rgba(95,168,255,.35)}
+.arco{position:absolute;inset:0;padding:7px;border-radius:999px 999px 28px 28px;background:var(--gold);box-shadow:0 0 0 2px #fff3 inset,0 20px 50px rgba(27,42,120,.55),0 0 60px rgba(127,216,238,.55)}
 .arco>div{width:100%;height:100%;border-radius:999px 999px 22px 22px;overflow:hidden;border:3px solid var(--noite);background:#223}
 .foto{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
 .dezoito{position:absolute;right:-18px;bottom:-30px;font:900 clamp(92px,30vw,132px)/1 "Playfair Display",serif;
-  background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 10px rgba(10,18,64,.9))}
+  background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 10px rgba(27,42,120,.9))}
 .flor{position:absolute;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
 .f1{left:-34px;bottom:-26px;width:110px;transform:rotate(-15deg)}
 .f2{left:-6px;bottom:52px;width:58px;transform:rotate(30deg)}
 .f3{right:-20px;top:30px;width:64px;transform:rotate(12deg)}
 .data-grande{margin:58px 0 4px;font:600 22px/1.2 "Playfair Display",serif;color:#fff}
-.data-grande em{font-style:italic;color:var(--rosa)}
+.data-grande em{font-style:italic;color:#ffd1e6}
 .sub{margin:0;color:var(--suave)}
 
 /* ONDA */
 .onda{display:block;width:100%;margin:26px 0 0;height:46px}
 
 /* CARTÕES */
-.cartao{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid var(--borda);border-radius:24px;padding:22px 18px;margin-top:22px;
+.cartao::after{content:"";position:absolute;top:-16px;right:-10px;width:46px;height:46px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='%23ff6fae' stroke='%23ffd1e6'%3E%3Cpath id='p' d='M0 0 C-22 -12 -26 -40 -10 -46 C-4 -48 0 -44 0 -44 C0 -44 4 -48 10 -46 C26 -40 22 -12 0 0Z'/%3E%3Cuse href='%23p' transform='rotate(72)'/%3E%3Cuse href='%23p' transform='rotate(144)'/%3E%3Cuse href='%23p' transform='rotate(216)'/%3E%3Cuse href='%23p' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='7' fill='%23f3c95c'/%3E%3C/svg%3E");filter:drop-shadow(0 4px 6px rgba(27,42,120,.4))}
+.cartao{background:linear-gradient(160deg,rgba(27,42,120,.55),rgba(27,42,120,.35));border:1.5px solid var(--borda);border-bottom-color:rgba(255,126,185,.7);border-radius:24px;padding:22px 18px;margin-top:22px;
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 40px rgba(5,8,40,.45);position:relative}
 h2{font:800 28px/1.1 "Playfair Display",serif;margin:0 0 4px;text-align:center;text-wrap:balance}
-h2 .s{font-family:"Great Vibes",cursive;font-weight:400;font-size:38px;color:var(--ouro)}
+h2 .s{font-family:"Great Vibes",cursive;font-weight:400;font-size:38px;color:#ff9fcd;text-shadow:0 2px 0 #1b2a78}
 .cartao>p.intro{text-align:center;color:var(--suave);margin:0 0 16px}
 .estrela{display:block;margin:0 auto 6px;width:26px;height:26px;fill:var(--ouro)}
 
 /* CONTAGEM */
 .contagem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
-.contagem div{text-align:center;padding:12px 2px 8px;border-radius:16px;background:linear-gradient(180deg,#2a3fb0,#3b2491);border:1px solid #ffffff22;box-shadow:inset 0 1px 0 #ffffff33}
+.contagem div{text-align:center;padding:12px 2px 8px;border-radius:16px;background:linear-gradient(180deg,#1b2a78,#2d3f9e);border:1px solid #7fd8ee88;border-top:3px solid var(--rosa);box-shadow:inset 0 1px 0 #ffffff33}
 .contagem b{display:block;font:800 clamp(26px,8.5vw,36px)/1 "Playfair Display",serif;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
 .contagem span{font-size:12.5px;color:var(--suave);font-weight:600}
 .chegou{display:none;text-align:center;font:600 20px "Playfair Display",serif;color:var(--ouro)}
 
 /* DETALHES */
 .info{display:grid;gap:12px}
-.item{display:flex;gap:14px;align-items:flex-start;padding:12px;border-radius:16px;background:rgba(10,18,64,.35)}
+.item{display:flex;gap:14px;align-items:flex-start;padding:12px;border-radius:16px;background:rgba(27,42,120,.35)}
 .ico{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--noite)}
 .ico svg{width:22px;height:22px}
-.item small{display:block;color:var(--rosa);font-weight:700;font-size:13px}
+.item small{display:block;color:#ffb3d6;font-weight:700;font-size:13px}
 .item strong{display:block;font-size:17px}
 .item p{margin:2px 0 0;color:var(--suave);font-size:15px}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -94,25 +96,27 @@ h2 .s{font-family:"Great Vibes",cursive;font-weight:400;font-size:38px;color:var
 /* BOTÕES E FORM */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 18px;border-radius:999px;border:0;font:700 16px Quicksand,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s}
 .btn:active{transform:scale(.97)}
-.btn-ouro{background:var(--gold);color:#2a1650;box-shadow:0 8px 24px rgba(243,201,92,.35)}
+.btn-ouro{background:var(--gold);color:#1b2a78;box-shadow:0 8px 24px rgba(243,201,92,.35)}
 .btn-rosa{background:linear-gradient(135deg,var(--rosa),var(--rosa2));color:#fff;box-shadow:0 8px 24px rgba(255,79,154,.35)}
-.btn-vidro{background:var(--vidro);color:var(--tinta);border:1px solid #ffffff2a}
+.btn-vidro{background:var(--vidro);color:var(--tinta);border:1px solid #ffffff40}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--azul-claro);outline-offset:2px}
 label.rot{display:block;font-weight:700;margin:16px 0 6px}
 label.rot span{color:var(--suave);font-weight:500}
-input[type=text],input[type=password],input[type=search],textarea{width:100%;font:500 16px Quicksand,sans-serif;color:var(--tinta);background:rgba(10,18,64,.55);border:1.5px solid #ffffff26;border-radius:14px;padding:13px 14px}
-input::placeholder,textarea::placeholder{color:#9a95c8}
+input[type=text],input[type=email],input[type=password],input[type=search],textarea{width:100%;font:500 16px Quicksand,sans-serif;color:var(--tinta);background:rgba(27,42,120,.55);border:1.5px solid #ffffff26;border-radius:14px;padding:13px 14px}
+input::placeholder,textarea::placeholder{color:#a9b8ea}
 textarea{min-height:92px;resize:vertical}
-.escolha{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.escolha input{position:absolute;opacity:0;pointer-events:none}
-.escolha label{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:54px;padding:10px;border-radius:16px;border:1.5px solid #ffffff2a;background:rgba(10,18,64,.45);font-weight:700;cursor:pointer}
-.escolha input:checked+label{border-color:var(--ouro);background:linear-gradient(135deg,#3a2aa0,#5b2a8c);box-shadow:0 0 0 3px rgba(243,201,92,.25)}
-.escolha input:focus-visible+label{outline:3px solid var(--azul-claro)}
-.contador{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(10,18,64,.55);border:1.5px solid #ffffff26;border-radius:16px;padding:6px}
-.contador button{width:48px;height:48px;border-radius:12px;border:0;background:var(--gold);color:#2a1650;font:800 24px Quicksand;cursor:pointer}
+.contador{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(27,42,120,.55);border:1.5px solid #ffffff26;border-radius:16px;padding:6px}
+.contador button{width:48px;height:48px;border-radius:12px;border:0;background:var(--gold);color:#1b2a78;font:800 24px Quicksand;cursor:pointer}
 .contador output{font:800 26px "Playfair Display",serif;text-align:center;flex:1}
 .contador output small{display:block;font:600 12.5px Quicksand;color:var(--suave)}
-.erro{color:#ffb3c9;font-weight:600;min-height:1.4em;margin:10px 0 0;text-align:center}
+.acomp{display:grid;gap:10px;margin-top:10px}
+.acomp .linha{padding:12px;border-radius:16px;background:rgba(27,42,120,.45);border:1px solid #ff7eb966;display:grid;gap:8px}
+.acomp .linha b{font-size:14px;color:#ffb3d6}
+select{width:100%;font:500 16px Quicksand,sans-serif;color:var(--tinta);background:rgba(27,42,120,.55);border:1.5px solid #ffffff40;border-radius:14px;padding:12px 14px;min-height:48px}
+select option{color:#1b2a78}
+.conv .ac{margin:6px 0 0;padding:0;list-style:none;font-size:14.5px}
+.conv .ac li{padding:3px 0}.conv .ac li span{color:#ffb3d6}
+.erro{color:#ffd1e6;font-weight:600;min-height:1.4em;margin:10px 0 0;text-align:center}
 #enviar{width:100%;margin-top:16px;font-size:17px}
 .ok{text-align:center;display:none}
 .ok .grande{font:800 30px/1.1 "Playfair Display",serif;margin:8px 0}
@@ -121,7 +125,7 @@ textarea{min-height:92px;resize:vertical}
 
 footer{text-align:center;margin-top:34px;color:var(--suave);font-size:14px}
 footer .ass{font-family:"Great Vibes",cursive;font-size:30px;color:var(--ouro)}
-.link-admin{background:none;border:0;color:#8f8ac0;font:600 13px Quicksand;text-decoration:underline;cursor:pointer;min-height:44px;padding:8px}
+.link-admin{background:none;border:0;color:#e2ecff;font:600 13px Quicksand;text-decoration:underline;cursor:pointer;min-height:44px;padding:8px}
 
 /* CONFETE */
 .confete{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
@@ -129,7 +133,7 @@ footer .ass{font-family:"Great Vibes",cursive;font-size:30px;color:var(--ouro)}
 @keyframes cai{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
 
 /* ADMIN */
-.admin{position:fixed;inset:0;z-index:40;background:linear-gradient(180deg,#0a1240,#22155e);overflow-y:auto;display:none;padding:calc(16px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom))}
+.admin{position:fixed;inset:0;z-index:40;background:linear-gradient(180deg,#2d47a8,#1b2a78);overflow-y:auto;display:none;padding:calc(16px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom))}
 .admin.aberto{display:block}
 .admin .topo{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:560px;margin:0 auto}
 .admin h3{font:800 24px "Playfair Display",serif;margin:0}
@@ -138,17 +142,14 @@ footer .ass{font-family:"Great Vibes",cursive;font-size:30px;color:var(--ouro)}
 .numeros div{background:var(--vidro);border:1px solid var(--borda);border-radius:16px;padding:12px 6px;text-align:center}
 .numeros b{display:block;font:800 30px/1 "Playfair Display",serif;color:var(--ouro)}
 .numeros span{font-size:12.5px;color:var(--suave);font-weight:600}
-.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.filtros button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid #ffffff2a;background:var(--vidro);color:var(--tinta);font:600 14px Quicksand;cursor:pointer}
-.filtros button[aria-pressed=true]{background:var(--gold);color:#2a1650;border-color:transparent}
 .lista{display:grid;gap:10px;margin-top:8px}
 .conv{background:rgba(255,255,255,.07);border:1px solid #ffffff1f;border-radius:16px;padding:12px 14px}
 .conv .l1{display:flex;align-items:center;gap:8px;justify-content:space-between}
 .conv .n{font-weight:700;font-size:17px;overflow-wrap:anywhere}
 .tag{flex:none;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
-.tag.sim{background:#2bd08a2e;color:#8ff0c2}.tag.nao{background:#ff4f9a2e;color:#ffb3d3}
+.tag.sim{background:#ff7eb93d;color:#ffd1e6}.tag.nao{background:#ff4f9a2e;color:#ffb3d3}
 .conv .q{font-size:13px;color:var(--suave);margin-top:2px}
-.conv .m{margin:8px 0 0;padding:8px 10px;border-left:3px solid var(--rosa);background:rgba(10,18,64,.4);border-radius:0 10px 10px 0;font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap}
+.conv .m{margin:8px 0 0;padding:8px 10px;border-left:3px solid var(--rosa);background:rgba(27,42,120,.4);border-radius:0 10px 10px 0;font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap}
 .conv .apagar{margin-top:8px;background:none;border:0;color:#ff9fc4;font:600 13px Quicksand;cursor:pointer;min-height:36px;padding:4px 0}
 .vazio{text-align:center;color:var(--suave);padding:30px 10px}
 .login{max-width:360px;margin:12vh auto 0;text-align:center}
@@ -178,8 +179,8 @@ footer .ass{font-family:"Great Vibes",cursive;font-size:30px;color:var(--ouro)}
 
 <main>
   <header class="hero">
-    <p class="convite">Você está convidado(a) para comemorar os</p>
-    <h1 class="nome" id="nome">Karine</h1>
+    <p class="convite">Aloha! Chegou a festa da</p>
+    <h1 class="nome" id="nome">Karine <span class="tou">18tou</span></h1>
     <div class="moldura">
       <div class="anel" aria-hidden="true"></div>
       <div class="arco"><div>
@@ -193,8 +194,8 @@ footer .ass{font-family:"Great Vibes",cursive;font-size:30px;color:var(--ouro)}
     <p class="data-grande" id="dataTexto">Sábado, <em>03 de abril</em></p>
     <p class="sub" id="dataSub">às 19h · o aniversário é dia 29/03 ♥</p>
     <svg class="onda" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 30 Q50 6 100 26 T200 26 T300 26 T400 22 V46 H0Z" fill="#5fa8ff" opacity=".25"/>
-      <path d="M0 36 Q50 18 100 34 T200 32 T300 36 T400 30 V46 H0Z" fill="#a98bff" opacity=".25"/>
+      <path d="M0 30 Q50 6 100 26 T200 26 T300 26 T400 22 V46 H0Z" fill="#7fd8ee" opacity=".55"/>
+      <path d="M0 36 Q50 18 100 34 T200 32 T300 36 T400 30 V46 H0Z" fill="#a98bdb" opacity=".6"/>
       <path d="M0 26 Q50 4 100 22 T200 22 T300 22 T400 18" fill="none" stroke="#f3c95c" stroke-width="1.5" opacity=".8"/>
     </svg>
   </header>
@@ -232,23 +233,17 @@ footer .ass{font-family:"Great Vibes",cursive;font-size:30px;color:var(--ouro)}
       <h2 id="t-rsvp">Confirme sua <span class="s">presença</span></h2>
       <p class="intro" id="prazo">Responda até 20 de março, por favor</p>
       <form id="form" novalidate>
-        <label class="rot" for="f-nome">Seu nome</label>
+        <label class="rot" for="f-nome">Nome completo</label>
         <input type="text" id="f-nome" autocomplete="name" maxlength="80" placeholder="Nome e sobrenome">
-        <label class="rot">Você vai?</label>
-        <div class="escolha" role="radiogroup">
-          <input type="radio" name="vai" id="vai-s" value="s" checked><label for="vai-s">Vou sim! 🎉</label>
-          <input type="radio" name="vai" id="vai-n" value="n"><label for="vai-n">Não poderei 😢</label>
+        <label class="rot" for="f-email">E-mail <span>(a confirmação chega nele)</span></label>
+        <input type="email" id="f-email" autocomplete="email" inputmode="email" maxlength="120" placeholder="seuemail@exemplo.com">
+        <label class="rot" id="qtd-rot">Vai levar acompanhantes?</label>
+        <div class="contador" aria-labelledby="qtd-rot">
+          <button type="button" id="menos" aria-label="Menos um acompanhante">−</button>
+          <output id="qtd" aria-live="polite">0<small>acompanhantes</small></output>
+          <button type="button" id="mais" aria-label="Mais um acompanhante">+</button>
         </div>
-        <div id="qtdBloco">
-          <label class="rot" id="qtd-rot">Quantas pessoas <span>(contando você)</span></label>
-          <div class="contador" aria-labelledby="qtd-rot">
-            <button type="button" id="menos" aria-label="Menos uma pessoa">−</button>
-            <output id="qtd" aria-live="polite">1<small>pessoa</small></output>
-            <button type="button" id="mais" aria-label="Mais uma pessoa">+</button>
-          </div>
-        </div>
-        <label class="rot" for="f-msg">Mensagem para a aniversariante <span>(opcional)</span></label>
-        <textarea id="f-msg" maxlength="500" placeholder="Deixe um recadinho carinhoso…"></textarea>
+        <div class="acomp" id="acomp"></div>
         <p class="erro" id="erro" role="alert"></p>
         <button class="btn btn-ouro" id="enviar" type="submit">Confirmar presença ✨</button>
       </form>
@@ -282,17 +277,11 @@ footer .ass{font-family:"Great Vibes",cursive;font-size:30px;color:var(--ouro)}
     </form>
     <div id="painel" hidden>
       <div class="numeros">
-        <div><b id="n-pessoas">0</b><span>pessoas vêm</span></div>
-        <div><b id="n-resp">0</b><span>respostas</span></div>
-        <div><b id="n-nao">0</b><span>não vão</span></div>
+        <div><b id="n-pessoas">0</b><span>pessoas no total</span></div>
+        <div><b id="n-resp">0</b><span>confirmações</span></div>
+        <div><b id="n-acomp">0</b><span>acompanhantes</span></div>
       </div>
       <input type="search" id="busca" placeholder="Buscar por nome…" aria-label="Buscar por nome">
-      <div class="filtros" id="filtros">
-        <button type="button" data-f="todos" aria-pressed="true">Todos</button>
-        <button type="button" data-f="sim" aria-pressed="false">Vão</button>
-        <button type="button" data-f="nao" aria-pressed="false">Não vão</button>
-        <button type="button" data-f="msg" aria-pressed="false">Com mensagem</button>
-      </div>
       <div class="links"><button class="btn btn-vidro" type="button" id="atualizar">Atualizar</button><button class="btn btn-vidro" type="button" id="copiar">Copiar lista</button><button class="btn btn-vidro" type="button" id="sair">Sair</button></div>
       <div class="lista" id="lista"></div>
     </div>
@@ -341,7 +330,7 @@ const erroTexto = e => String((e && e.message) || e || 'Algo deu errado').replac
 
 // Preenche textos
 const inicio = new Date(FESTA.inicio);
-$('nome').textContent = FESTA.nome;
+$('nome').innerHTML = esc(FESTA.nome) + ' <span class="tou">18tou</span>';
 $('dataTexto').innerHTML = esc(FESTA.diaTexto.split(',')[0]) + ', <em>' + esc(FESTA.diaTexto.split(',').slice(1).join(',').trim()) + '</em>';
 $('dataSub').textContent = 'às ' + FESTA.hora + ' · o aniversário é dia 29/03 ♥';
 $('i-quando').textContent = FESTA.diaTexto;
@@ -377,15 +366,28 @@ const tique = () => {
 tique(); setInterval(tique, 1000);
 
 // Formulário
-let qtd = 1;
-const mostraQtd = () => { $('qtd').innerHTML = qtd + '<small>' + (qtd === 1 ? 'pessoa' : 'pessoas') + '</small>'; };
-$('menos').onclick = () => { qtd = Math.max(1, qtd - 1); mostraQtd(); };
-$('mais').onclick = () => { qtd = Math.min(15, qtd + 1); mostraQtd(); };
-const vai = () => $('vai-s').checked;
-document.querySelectorAll('input[name=vai]').forEach(r => r.onchange = () => {
-  $('qtdBloco').hidden = !vai();
-  $('enviar').textContent = vai() ? 'Confirmar presença ✨' : 'Enviar resposta';
-});
+const RELACOES = ['Marido', 'Esposa', 'Namorado(a)', 'Noivo(a)', 'Filho(a)', 'Pai', 'Mãe', 'Irmão(ã)', 'Primo(a)', 'Tio(a)', 'Avô/Avó', 'Amigo(a)', 'Outro'];
+let qtd = 0;
+const acompAtuais = () => [...document.querySelectorAll('#acomp .linha')].map(l => ({
+  nome: l.querySelector('input').value.trim(),
+  relacao: l.querySelector('select').value === 'Outro' ? (l.querySelector('.outro').value.trim() || 'Outro') : l.querySelector('select').value
+}));
+const desenhaAcomp = () => {
+  const antes = [...document.querySelectorAll('#acomp .linha')].map(l => [l.querySelector('input').value, l.querySelector('select').value, l.querySelector('.outro').value]);
+  $('qtd').innerHTML = qtd + '<small>' + (qtd === 1 ? 'acompanhante' : 'acompanhantes') + '</small>';
+  $('acomp').innerHTML = Array.from({length: qtd}, (_, i) => '<div class="linha"><b>Acompanhante ' + (i + 1) + '</b>' +
+    '<input type="text" maxlength="80" placeholder="Nome completo" aria-label="Nome completo do acompanhante ' + (i + 1) + '">' +
+    '<select aria-label="Relação com você"><option value="">Quem é? (marido, filho…)</option>' + RELACOES.map(r => '<option>' + r + '</option>').join('') + '</select>' +
+    '<input type="text" class="outro" maxlength="40" placeholder="Descreva (ex.: enteado, colega)" hidden aria-label="Descrição"></div>').join('');
+  document.querySelectorAll('#acomp .linha').forEach((l, i) => {
+    const s = l.querySelector('select'), o = l.querySelector('.outro');
+    if (antes[i]) { l.querySelector('input').value = antes[i][0]; s.value = antes[i][1]; o.value = antes[i][2]; }
+    o.hidden = s.value !== 'Outro';
+    s.onchange = () => { o.hidden = s.value !== 'Outro'; if (!o.hidden) o.focus(); };
+  });
+};
+$('menos').onclick = () => { qtd = Math.max(0, qtd - 1); desenhaAcomp(); };
+$('mais').onclick = () => { qtd = Math.min(10, qtd + 1); desenhaAcomp(); const l = document.querySelectorAll('#acomp .linha'); l[l.length - 1].querySelector('input').focus({preventScroll: false}); };
 
 const confete = () => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -396,39 +398,49 @@ const confete = () => {
   document.body.appendChild(c); setTimeout(() => c.remove(), 4000);
 };
 
-const mostraOk = (nome, foi, n) => {
+const mostraOk = (nome, n, email, mandou) => {
   $('formArea').style.display = 'none'; $('okArea').style.display = 'block';
-  const primeiro = esc(nome.split(' ')[0]);
-  if (foi) { $('okTitulo').innerHTML = 'Oba, ' + primeiro + '!'; $('okTexto').textContent = 'Presença confirmada para ' + n + (n === 1 ? ' pessoa' : ' pessoas') + '. Mal podemos esperar para te ver lá!'; }
-  else { $('okTitulo').innerHTML = 'Obrigado pelo aviso, ' + primeiro + '!'; $('okTexto').textContent = 'Que pena que não vai dar. Sua resposta foi registrada com carinho.'; }
+  $('okTitulo').innerHTML = 'Oba, ' + esc(nome.split(' ')[0]) + '!';
+  $('okTexto').textContent = 'Presença confirmada para ' + n + (n === 1 ? ' pessoa' : ' pessoas') + '. ' +
+    (mandou === false ? 'Não conseguimos enviar o e-mail, mas sua presença está garantida.' : 'Enviamos a confirmação para ' + email + '.') + ' Mal podemos esperar para te ver lá!';
 };
-const anterior = guarda.get('rsvp18');
-if (anterior) { try { const a = JSON.parse(anterior); mostraOk(a.nome, a.vai, a.pessoas); } catch (e) {} }
+const anterior = guarda.get('rsvp18b');
+if (anterior) { try { const a = JSON.parse(anterior); mostraOk(a.nome, a.pessoas, a.email, a.mandou); } catch (e) {} }
 
 $('outra').onclick = () => {
   $('okArea').style.display = 'none'; $('formArea').style.display = 'block';
-  $('form').reset(); qtd = 1; mostraQtd(); $('qtdBloco').hidden = false; $('enviar').textContent = 'Confirmar presença ✨'; $('f-nome').focus();
+  $('form').reset(); qtd = 0; desenhaAcomp(); $('f-nome').focus();
 };
 
 $('form').onsubmit = async ev => {
   ev.preventDefault();
-  const nome = $('f-nome').value.trim();
+  const nome = $('f-nome').value.trim().replace(/\s+/g, ' ');
+  const email = $('f-email').value.trim().toLowerCase();
+  const falha = (msg, el) => { $('erro').textContent = msg; if (el) el.focus(); };
   $('erro').textContent = '';
-  if (nome.length < 2) { $('erro').textContent = 'Escreva seu nome, por favor.'; $('f-nome').focus(); return; }
-  const dados = { nome, vai: vai(), pessoas: vai() ? qtd : 0, mensagem: $('f-msg').value.trim() };
+  if (nome.split(' ').filter(p => p.length > 1).length < 2) return falha('Escreva seu nome completo (nome e sobrenome).', $('f-nome'));
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return falha('Confira seu e-mail, ele parece incompleto.', $('f-email'));
+  const acompanhantes = acompAtuais();
+  const linhas = document.querySelectorAll('#acomp .linha');
+  for (let i = 0; i < acompanhantes.length; i++) {
+    if (acompanhantes[i].nome.split(/\s+/).filter(p => p.length > 1).length < 2) return falha('Escreva o nome completo do acompanhante ' + (i + 1) + '.', linhas[i].querySelector('input'));
+    if (!acompanhantes[i].relacao) return falha('Diga quem é o acompanhante ' + (i + 1) + ' (marido, filho…).', linhas[i].querySelector('select'));
+  }
+  const dados = { nome, email, acompanhantes, pessoas: 1 + acompanhantes.length };
   const b = $('enviar'); b.disabled = true; const txt = b.textContent; b.textContent = 'Enviando…';
   try {
-    await servidor({ acao: 'confirmar', dados });
-    guarda.set('rsvp18', JSON.stringify(dados));
-    mostraOk(nome, dados.vai, dados.pessoas);
-    if (dados.vai) confete();
+    const r = await servidor({ acao: 'confirmar', dados });
+    const mandou = !(r && r.emailEnviado === false);
+    guarda.set('rsvp18b', JSON.stringify({ nome, email, pessoas: dados.pessoas, mandou }));
+    mostraOk(nome, dados.pessoas, email, mandou);
+    confete();
     $('rsvp').scrollIntoView({block: 'start'});
   } catch (e) { $('erro').textContent = erroTexto(e) + '. Tente de novo.'; }
   finally { b.disabled = false; b.textContent = txt; }
 };
 
 // Painel admin
-let dadosAdmin = [], filtro = 'todos';
+let dadosAdmin = [];
 const abrir = () => { $('admin').classList.add('aberto'); document.body.style.overflow = 'hidden';
   const s = guarda.sget('senha18'); if (s) carregar(s); else setTimeout(() => $('senha').focus(), 50); };
 const fechar = () => { $('admin').classList.remove('aberto'); document.body.style.overflow = ''; };
@@ -451,22 +463,21 @@ async function carregar(senha) {
 $('login').onsubmit = ev => { ev.preventDefault(); carregar($('senha').value); };
 $('atualizar').onclick = () => carregar(guarda.sget('senha18'));
 $('busca').oninput = () => desenhar();
-$('filtros').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; filtro = b.dataset.f;
-  $('filtros').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); desenhar(); };
 
 const quando = t => t ? new Date(t).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : '';
 function desenhar() {
-  const sim = dadosAdmin.filter(c => c.vai);
-  $('n-pessoas').textContent = sim.reduce((s, c) => s + c.pessoas, 0);
+  const total = dadosAdmin.reduce((s, c) => s + c.pessoas, 0);
+  $('n-pessoas').textContent = total;
   $('n-resp').textContent = dadosAdmin.length;
-  $('n-nao').textContent = dadosAdmin.length - sim.length;
+  $('n-acomp').textContent = total - dadosAdmin.length;
   const q = $('busca').value.trim().toLowerCase();
-  const lista = dadosAdmin.filter(c => (filtro === 'todos' || (filtro === 'sim' && c.vai) || (filtro === 'nao' && !c.vai) || (filtro === 'msg' && c.mensagem)) && (!q || c.nome.toLowerCase().includes(q)));
-  if (!dadosAdmin.length) { $('lista').innerHTML = '<p class="vazio">Ninguém respondeu ainda. Assim que alguém confirmar, aparece aqui.</p>'; return; }
-  if (!lista.length) { $('lista').innerHTML = '<p class="vazio">Nenhum convidado neste filtro.</p>'; return; }
+  const lista = dadosAdmin.filter(c => !q || c.nome.toLowerCase().includes(q) || c.acompanhantes.some(a => a.nome.toLowerCase().includes(q)));
+  if (!dadosAdmin.length) { $('lista').innerHTML = '<p class="vazio">Ninguém confirmou ainda. Assim que alguém confirmar, aparece aqui.</p>'; return; }
+  if (!lista.length) { $('lista').innerHTML = '<p class="vazio">Ninguém com esse nome.</p>'; return; }
   $('lista').innerHTML = lista.map(c => '<div class="conv"><div class="l1"><span class="n">' + esc(c.nome) + '</span>' +
-    (c.vai ? '<span class="tag sim">' + c.pessoas + (c.pessoas === 1 ? ' pessoa' : ' pessoas') + '</span>' : '<span class="tag nao">Não vai</span>') + '</div>' +
-    '<div class="q">' + esc(quando(c.quando)) + '</div>' + (c.mensagem ? '<p class="m">' + esc(c.mensagem) + '</p>' : '') +
+    '<span class="tag sim">' + c.pessoas + (c.pessoas === 1 ? ' pessoa' : ' pessoas') + '</span></div>' +
+    '<div class="q">' + esc(c.email) + ' · ' + esc(quando(c.quando)) + '</div>' +
+    (c.acompanhantes.length ? '<ul class="ac">' + c.acompanhantes.map(a => '<li>+ ' + esc(a.nome) + ' <span>(' + esc(a.relacao) + ')</span></li>').join('') + '</ul>' : '') +
     '<button class="apagar" type="button" data-id="' + esc(c.id) + '">Apagar</button></div>').join('');
 }
 $('lista').onclick = async ev => {
@@ -477,7 +488,7 @@ $('lista').onclick = async ev => {
   catch (e) { b.textContent = erroTexto(e); }
 };
 $('copiar').onclick = async () => {
-  const txt = dadosAdmin.filter(c => c.vai).map((c, i) => (i + 1) + '. ' + c.nome + ' (' + c.pessoas + ')').join('\n') + '\n\nTotal: ' + $('n-pessoas').textContent + ' pessoas';
+  let i = 0; const txt = dadosAdmin.slice().reverse().map(c => [++i + '. ' + c.nome].concat(c.acompanhantes.map(a => '   + ' + a.nome + ' (' + a.relacao + ')')).join('\n')).join('\n') + '\n\nTotal: ' + $('n-pessoas').textContent + ' pessoas';
   try { await navigator.clipboard.writeText(txt); $('copiar').textContent = 'Copiado!'; } catch (e) { $('copiar').textContent = 'Não deu para copiar'; }
   setTimeout(() => $('copiar').textContent = 'Copiar lista', 2000);
 };
