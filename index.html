@@ -108,13 +108,13 @@ textarea{min-height:92px;resize:vertical}
 .aviso{margin:0 0 16px;padding:14px 12px;border-radius:16px;text-align:center;background:linear-gradient(135deg,var(--rosa),var(--rosa2));color:#fff;box-shadow:0 8px 22px rgba(255,79,154,.35);border:2px solid #ffd1e6}
 .aviso b{display:block;font:800 19px/1.2 "Playfair Display",serif;letter-spacing:.02em}
 .aviso span{display:block;font-size:14px;margin-top:4px}
-/* Imagens do Stitch: coloque stitch-1.png ... stitch-6.png (PNG com fundo transparente) na raiz do repositório. Se faltar alguma, ela some sozinha. */
+/* Imagens do Stitch enviadas pelo Edenilton (stitch-1..6.png na raiz). Se faltar alguma, ela some sozinha. */
 .st{position:absolute;z-index:3;pointer-events:none;height:auto;filter:drop-shadow(0 6px 10px rgba(27,42,120,.45))}
-.st1{top:calc(6px + env(safe-area-inset-top));right:-6px;width:78px;transform:rotate(10deg)}
+.st1{top:calc(2px + env(safe-area-inset-top));right:2px;width:62px;transform:rotate(8deg)}
 .st2{top:-58px;left:-8px;width:84px;transform:rotate(-8deg)}
 .st3{bottom:-26px;right:-12px;width:86px;transform:rotate(6deg)}
-.st4{top:-52px;left:-6px;width:80px;transform:rotate(-6deg)}
-.st5{position:relative;display:block;margin:0 auto 6px;width:120px}
+.st4{top:-72px;right:34px;width:62px;transform:rotate(4deg)}
+.st5{position:relative;display:block;margin:0 auto 6px;width:210px}
 .st6{position:fixed;z-index:0;bottom:-10px;left:-14px;width:min(34vw,150px);opacity:.22;filter:none}
 .erro{color:#ffd1e6;font-weight:600;min-height:1.4em;margin:10px 0 0;text-align:center}
 #enviar{width:100%;margin-top:16px;font-size:17px}
@@ -234,7 +234,7 @@ footer .ass{font-family:"Great Vibes",cursive;font-size:30px;color:var(--ouro)}
     <img class="st st4" src="stitch-4.png" alt="" aria-hidden="true" onerror="this.remove()">
     <div id="formArea">
       <h2 id="t-rsvp">Confirme sua <span class="s">presença</span></h2>
-      <div class="aviso" role="note"><b>CONVIDADO, NÃO CONVIDA</b><span>O convite é só para você. Por favor, não leve acompanhantes.</span></div>
+      <div class="aviso" role="note"><b>CONVIDADO, NÃO CONVIDA</b><span>O convite é apenas para você, não traga ninguém a mais.</span></div>
       <p class="intro" id="prazo">Responda até 20 de março, por favor</p>
       <form id="form" novalidate>
         <label class="rot" for="f-nome">Nome completo</label>
@@ -371,8 +371,9 @@ const confete = () => {
 const mostraOk = (nome, email, mandou) => {
   $('formArea').style.display = 'none'; $('okArea').style.display = 'block';
   $('okTitulo').innerHTML = 'Oba, ' + esc(nome.split(' ')[0]) + '!';
-  $('okTexto').textContent = 'Sua presença está confirmada. ' +
-    (mandou === false ? 'Não conseguimos enviar o e-mail, mas sua presença está garantida.' : 'Enviamos a confirmação para ' + email + '.') + ' Mal podemos esperar para te ver lá!';
+  $('okTexto').innerHTML = mandou === false
+    ? 'Sua presença está garantida! Só não conseguimos enviar o e-mail agora, mas fica tranquilo(a): seu nome já está na lista.'
+    : 'Sua presença está garantida! 💌<br>Enviamos todos os detalhes da festa para <b>' + esc(email) + '</b>.<br><small style="opacity:.85">Não achou? Dá uma olhadinha no spam ou em Promoções.</small>';
 };
 const anterior = guarda.get('rsvp18b');
 if (anterior) { try { const a = JSON.parse(anterior); mostraOk(a.nome, a.email, a.mandou); } catch (e) {} }
